@@ -1,0 +1,273 @@
+% !TeX program = pdflatex
+\documentclass[10pt, twoside, openright, UKenglish, numbers=noenddot, a5paper, pagesize]{scrbook}
+
+
+\def\myTitle{A Thesis on Dragons}
+\def\myDissNumber{12345}
+\def\myName{Pousche Riael}
+\def\myTime{1080}
+\def\myDOI{to-be-determined}
+\def\mySubject{Fantasy Creatures}
+\def\myKeywords{Fantasy, Dragons, History}
+
+\def\includepapers{}
+\def\includeappendices{}
+
+\def\pgfscalesingle{0.75}
+\def\pgfscaledouble{0.65}
+\def\figcmsingle{6.8cm}
+
+\input{0_packages}
+\input{0_papers_preamble}
+
+\definecolor{mypurple}{HTML}{9100FA}
+
+
+\newcommand*\phantomsubfigure[1]{\sidesubfloat{\label{#1}}}
+\NewDocumentCommand{\tabwrapp}{ O{cc} m m }{\begin{tabular}{#1} #2\\ #3\end{tabular}}
+\NewDocumentCommand{\tabwrappp}{ O{ccc} m m m }{\begin{tabular}{#1} #2\\ #3\\ #4\end{tabular}}
+\NewDocumentCommand{\PGcomm}{ O{mypurple} O{} m }{\footnote{\textcolor{#1}{ghp:#2 #3}}}
+% CV
+\newcommand{\cvleft}[1]{\begin{minipage}[t]{2.3cm}\begin{flushright}#1\end{flushright}\end{minipage}\hspace{5mm}}
+\newcommand{\cvright}[1]{\begin{minipage}[t]{7.5cm}{#1}\end{minipage}}
+
+% -----------------------------------------
+%%%%% Nomenclature
+\usepackage[intoc]{nomencl} % For automatically handling nomenclature definition and printing
+\newlength{\nomitemorigsep}
+\setlength{\nomitemorigsep}{\nomitemsep}
+\setlength{\nomitemsep}{-.5\parsep}
+\makenomenclature
+%% This code creates the groups
+\usepackage{etoolbox}
+\renewcommand\nomgroup[1]{%
+  	\itemsep\nomitemorigsep%
+	\ifthenelse{\equal{#1}{A}}
+	{
+		\item[\textbf{Abbreviations}]
+	}{
+	    \ifthenelse{\equal{#1}{S}}
+	    {
+		    \item[\textbf{Symbols}]
+    	}{}
+  }
+	\itemsep\nomitemsep% Restore spacing
+}
+%\newcommand{\nomunit}[1]{\renewcommand{\nomentryend}{\hspace*{\fill}[\si{#1}]}}
+\newcommand{\noma}[2]{#1 (#2)\nomenclature[A]{#2}{\makefirstuc{#1}}}
+\newcommand{\noms}[3]{\nomenclature[S]{#1}{\makefirstuc{#2}\renewcommand{\nomentryend}{\hspace*{\fill}[\si{#3}]}}}
+%\nomenclature[S]{$\rho$}{Density\nomunit{\kilogram\per\meter\cubed}}
+%\noms{$c_p$}{specific heat capacity}{\joule\per\kilogram\per\kelvin}
+% -----------------------------------------
+
+
+%%%%%% Footnote
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+
+\hyphenation{tem-pera-ture}
+\hyphenation{mini-SLM}
+\hyphenation{mul-ti-scale}
+\hyphenation{ther-mal}
+\hyphenation{pres-en-ted}
+\hyphenation{pro-vide}
+\hyphenation{en-coun-tered}
+
+%%%%%% General Settings
+%\setlength{\parindent}{0cm}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+%\onehalfspacing
+\date{}
+\MakeOuterQuote{"}
+\renewcommand{\sectionmark}[1]{\markright{#1}{}}% header setting
+\setlength{\parskip}{0.25\baselineskip}
+\raggedbottom
+
+% % % % % % % % % % % % % % % %
+\usepackage{color}
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mygray2}{rgb}{0.95,0.95,0.95}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+\lstset{ %
+  backgroundcolor=\color{mygray2},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
+  basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style
+  deletekeywords={...},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+  frame=single,	                   % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  %keywordstyle=\color{blue},       % keyword style
+  language=Python,                 % the language of the code
+  otherkeywords={*,...},           % if you want to add more keywords to the set
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=5pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  stepnumber=2,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=2,	                   % sets default tabsize to 2 spaces
+  title=\lstname                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+% % % % % % % % % % % % % % % % %
+
+
+%%
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+\newcommand{\tens}[1]{\mathbf{{#1}}}
+\newcommand{\vect}[1]{\boldsymbol{\mathit{{#1}}}}
+\definecolor{grey60}{cmyk}{0,0,0,0.6}
+
+%
+% color highligthing
+
+\newcommand{\hlc}[2][yellow]{{\sethlcolor{#1}\hl{#2}}}
+
+% no number chapters
+\newcommand{\mychapter}[2]{
+    \setcounter{chapter}{#1}
+%    \setcounter{section}{0}
+    \chapter*{#2}
+%    \addcontentsline{toc}{chapter}{#2}
+	\markleft{#2}
+}
+
+
+
+% Define light and dark Microsoft blue colours
+\definecolor{MSBlue}{rgb}{.204,.353,.541}
+\definecolor{MSLightBlue}{rgb}{.31,.506,.741}
+% Define a new fontfamily for the subsubsection font
+% Don't use \fontspec directly to change the font
+
+% Set formats for each heading level
+%\titleformat*{\part}{\Large\bfseries\rmfamily}
+%\titleformat*{\section}{\Large\bfseries\rmfamily}
+%\titleformat*{\subsection}{\large\bfseries\rmfamily}
+%\titleformat*{\subsubsection}{\bfseries\rmfamily}
+
+%\titleformat*{\subsection}{\large\bfseries\sffamily\color{MSLightBlue}}
+%\titleformat*{\subsubsection}{\itshape\subsubsectionfont}
+
+% Adjust sectional unit title fonts in ToC
+\renewcommand{\cftpartfont}{\large\bfseries\rmfamily}
+\renewcommand{\cftchapfont}{\bfseries\rmfamily}
+\renewcommand{\cftsecfont}{\rmfamily}
+\renewcommand{\cftsubsecfont}{\rmfamily}
+\renewcommand{\cftpartpagefont}{\large\bfseries\rmfamily}
+\renewcommand{\cftchappagefont}{\bfseries\rmfamily}
+\renewcommand{\cftsecpagefont}{\rmfamily}
+\renewcommand{\cftsubsecpagefont}{\rmfamily\rmfamily}
+\renewcommand{\cfttoctitlefont}{\huge\bfseries}
+\renewcommand{\familydefault}{\rmdefault}
+
+% Fancy chapter formatting from https://tex.stackexchange.com/questions/267457/chapterformat-with-chapter
+\setkomafont{chapter}{\huge\bfseries\rmfamily}
+\renewcommand*{\chapterformat}{%
+	\enskip\mbox{\scalebox{3}{\thechapter\autodot}}}
+\renewcommand\chapterlinesformat[3]{%
+	\parbox[b]{\textwidth}{\hrulefill#2}\par%
+	#3\par\bigskip
+	\hrule}
+\RedeclareSectionCommand[afterskip=1.5\baselineskip]{chapter}
+\addtokomafont{disposition}{\rmfamily}
+\addtokomafont{part}{\Huge\bfseries\rmfamily}
+\addtokomafont{partnumber}{\Huge\bfseries\rmfamily}
+
+
+
+
+\begin{document}
+\frontmatter
+\input{1_title}
+\input{1_preface}
+
+\mainmatter
+\setcounter{chapter}{0}
+\chapter{Introduction}\label{ch:intro}
+\input{1_introduction}
+
+\chapter{Paper 1 Topic}\label{ch:paper1}
+\input{1_paper1_connection}
+\newpage
+\ifdefined\includepapers
+\input{1_paper1_body}
+\fi
+
+\chapter{Summary}\label{ch:smr}
+\input{1_summary}
+
+\chapter{Conclusions \& Outlook}\label{ch:cncl}
+\input{1_conclusion}
+
+\cleardoublepage
+\appendix
+
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+
+\chapter{Paper 1 Appendix}\label{chp:paper1_apx}
+\ifdefined\includeappendices
+\input{2_paper1_apx}
+\fi
+
+
+
+%**************%
+% Bibliography %
+%**************%
+\renewcommand{\bibname}{Bibliography}
+\renewcommand{\bibsection}{
+\chapter*{\bibname}
+\addcontentsline{toc}{chapter}{\bibname}
+\markboth{\bibname}{\bibname}
+}
+\bibliographystyle{myunsrturl}
+\cleardoublepage
+\begingroup
+\footnotesize{\bibliography{0_refs_paper1,0_refs_new}}
+\endgroup
+% https://www.bibtex.com/bibliography-styles/
+
+
+
+%****%
+% CV %
+%****%
+\cleardoublepage
+%\pdfbookmark[0]{Curriculum Vitae}{cv}
+\begingroup
+\input{2_cv}
+\endgroup
+
+%**************%
+% Nomenclature %
+%**************%
+\noms{$\rho$}{density}{\kilogram\per\meter\cubed}
+\noms{$D$}{thermal diffusivity}{\meter\squared\per\second}
+\noms{$k$}{thermal conductivity}{\watt\per\meter\per\kelvin}
+\noms{$c_p$}{specific heat capacity}{\joule\per\kilogram\per\kelvin}
+\noms{$\eta$}{laser absorption coefficient}{-}
+\noms{$h_p$}{powder-bed heat loss coefficient}{\watt\per\meter\squared\per\kelvin}
+\noms{$\delta$}{powder layer thickness}{\um}
+\noms{$q_{vol}$}{volumetric heat source}{\watt\per\meter\cubed}
+\cleardoublepage% or \clearpage
+\markboth{\nomname}{\nomname}% maybe with \MakeUppercase
+\printnomenclature[1in]
+
+\end{document}

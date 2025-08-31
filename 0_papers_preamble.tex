@@ -1,0 +1,53 @@
+% HXRD
+\definecolor{mylightyellow}{HTML}{FDF8B0} % Highlight
+\sethlcolor{mylightyellow}
+
+% 2DMS
+\tikzstyle{startstop} = [
+	rectangle,
+	rounded corners,
+	minimum width=1.3cm,
+	minimum height=0.7cm,
+	text centered,
+	draw=black,
+	fill=red!30]
+\tikzstyle{io} = [
+	trapezium,
+	trapezium left angle=70,
+	trapezium right angle=110,
+	minimum width=2cm,
+	minimum height=1cm, 
+	text centered,
+	draw=black,
+	fill=blue!30]
+\tikzstyle{process} = [
+	rectangle,
+	minimum width=2cm,
+	minimum height=1cm,
+	text centered,
+	draw=black,
+	fill=orange!30]
+\tikzstyle{decision} = [
+	diamond,
+	aspect=3,
+	minimum width=1cm,
+	text centered,
+	draw=black,
+	fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+% Fancy color definitions
+\definecolor{my_lightorange}{HTML}{ffdab9}
+\definecolor{my_lavender}{HTML}{e6e6fa}
+\definecolor{my_darkpurple}{HTML}{660167}
+\definecolor{my_lightpurple}{HTML}{fe01fe}
+
+% 3DMS
+\usepackage{wasysym} % for diameter symbol
+\usepackage{xurl} % for line breaks in long URL
+\definecolor{mydarkred}{HTML}{8b0000} % Ehsan
+\definecolor{mydarkgreen}{HTML}{008F68} % Thomas
+\definecolor{mydarkblue}{HTML}{01398F} % Bastian
+
+% Pulse
+\newcommand{\Loss}{\mathcal{L}}
+\NewDocumentCommand{\tu}{ m }{\textup{#1}}

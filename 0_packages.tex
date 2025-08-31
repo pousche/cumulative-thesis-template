@@ -1,0 +1,76 @@
+\usepackage[UKenglish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[format=plain, labelfont=bf,font=small]{caption}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx, color,tabularx, placeins}
+\usepackage{pgfplots}
+\pgfplotsset{
+	tick label style={font=\scriptsize},
+	label style={font=\footnotesize},
+	legend style={font=\footnotesize},
+	grid style={densely dashed},
+	compat=newest,
+}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\usetikzlibrary{plotmarks}
+\usetikzlibrary{pgfplots.groupplots}
+\graphicspath{ {./figures/} }
+\usepackage{amssymb, amsmath, amsthm, mathrsfs, xfrac}
+\usepackage{siunitx} % for units and numbers
+\usepackage{physics}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\usepackage{MnSymbol, bbm, accents, empheq}
+\usepackage{calc} % Simple arithmetic in LATEX commands
+\usepackage{booktabs} % Publication quality tables in LATEX
+\usepackage[hidelinks,
+			pdfauthor={\myName},
+			pdftitle={\myTitle},
+			pdfsubject={\mySubject},
+			pdfkeywords={\myKeywords},]{hyperref}
+\usepackage[capitalise, nameinlink]{cleveref}
+\usepackage{soul}
+\usepackage{listings}
+%\usepackage{cite}
+\usepackage{bibentry}
+\usepackage{fancybox}
+\usepackage[bottom]{footmisc}
+\usepackage[square,numbers,sort&compress,comma]{natbib}
+\usepackage[autostyle, english = british]{csquotes}
+\usepackage[automark,headsepline]{scrlayer-scrpage}
+\usepackage{color}
+\usepackage{epstopdf}
+\usepackage{upgreek}
+\usepackage{tocloft}
+\usepackage[nottoc]{tocbibind}
+\usepackage{etoolbox}
+\usepackage[permil]{overpic}
+\usepackage{comment}
+\usepackage{enumerate}
+\usepackage{textcomp} % For TM symbol
+%\usepackage[raggedright]{titlesec}
+\usepackage{caption}
+\usepackage{floatrow}
+\usepackage[label font=scriptsize]{subfig}
+\usepackage{doi} % For adding doi hyperlinks to the references
+\usepackage{xparse} % for advanced NewCommand definition
+\usepackage{mfirstuc} % make first uppercase for easier nomenclature
+%\usepackage[x-3]{pdfx}
+
+
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}} % more space between table rows
+\captionsetup[table]{skip=0pt,font=footnotesize}
+\captionsetup[figure]{skip=0pt,font=footnotesize}
+\floatsetup[table]{style=plaintop}
+\floatsetup[figure]{style=plain,subcapbesideposition=top}
+
+
+
+% https://tex.stackexchange.com/questions/543937/koma-script-book-too-large-bottom-margin
+%\usepackage{showframe}
+
+%\usepackage{layouts}
+%textwidth in cm: \printinunitsof{cm}\prntlen{\textwidth}
